@@ -45,8 +45,11 @@ export default class RawDecoder {
                 data = newdata;
             }
 
-            // Max sure the image is fully opaque
+            // Swap red and blue channels to work around macOS Screen Sharing BGRA order
             for (let i = 0; i < width; i++) {
+                const tmp = data[i * 4 + 0];
+                data[i * 4 + 0] = data[i * 4 + 2];
+                data[i * 4 + 2] = tmp;
                 data[i * 4 + 3] = 255;
             }
 
